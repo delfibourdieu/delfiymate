@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delfi y Mate — Lista de regalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F0EAE0;
+    --sand: #D9CFC0;
+    --stone: #9A8F82;
+    --ink: #2C2420;
+    --accent: #8B6B4A;
+    --accent-light: #C4A882;
+    --green: #4A6741;
+    --green-light: #EBF0EA;
+    --red-light: #F5EEEE;
+    --red: #7A3B3B;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem 5rem;
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #EDE3D6 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 20vw, 160px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.03em;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+  .hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 12vw, 100px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .hero-names em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-amp {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sand);
+    margin: 0 0.2em;
+  }
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--stone);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-msg {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--stone);
+    max-width: 420px;
+    line-height: 1.8;
+    margin: 0 auto 3rem;
+  }
+  .hero-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--stone);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: var(--sand);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.4); opacity: 0.4; }
+  }
+
+  /* ── LISTA ── */
+  .lista-section {
+    padding: 5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .lista-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .lista-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .lista-header p {
+    font-size: 13px;
+    color: var(--stone);
+    letter-spacing: 0.05em;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    max-width: 200px;
+  }
+  .divider-line { flex: 1; height: 0.5px; background: var(--sand); }
+  .divider-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-light); }
+
+  /* filtros */
+  .filtros {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filtro-btn {
+    padding: 7px 20px;
+    border: 0.5px solid var(--sand);
+    background: transparent;
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--stone);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filtro-btn:hover { border-color: var(--accent-light); color: var(--accent); }
+  .filtro-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* grilla */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.5rem;
+  }
+  .gift-card {
+    background: #fff;
+    border: 0.5px solid var(--warm);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .gift-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(44,36,32,0.08); }
+  .gift-card.tomado { opacity: 0.55; pointer-events: none; }
+  .gift-img {
+    height: 160px;
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gift-img img { width: 100%; height: 100%; object-fit: cover; }
+  .gift-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .badge-libre { background: var(--green-light); color: var(--green); }
+  .badge-reservado { background: var(--red-light); color: var(--red); }
+  .gift-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .gift-cat {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    font-weight: 400;
+  }
+  .gift-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .gift-desc { font-size: 13px; color: var(--stone); line-height: 1.6; flex: 1; }
+  .gift-price {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .btn-regalar {
+    margin: 0 1.25rem 1.25rem;
+    padding: 11px 0;
+    border: 0.5px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-regalar:hover { background: var(--accent); color: #fff; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,36,32,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--cream);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90svh;
+    overflow-y: auto;
+    padding: 2rem;
+    position: relative;
+    animation: modalIn 0.2s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: none; } }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none; border: none;
+    font-size: 22px; color: var(--stone);
+    cursor: pointer; line-height: 1;
+  }
+  .modal-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 6px;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .modal-price { font-size: 14px; color: var(--stone); margin-bottom: 1.5rem; }
+  .transfer-box {
+    background: var(--warm);
+    border-radius: 4px;
+    padding: 1.2rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .transfer-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 12px;
+  }
+  .transfer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--sand);
+    font-size: 13px;
+    gap: 8px;
+  }
+  .transfer-row:last-child { border-bottom: none; }
+  .transfer-label { color: var(--stone); flex-shrink: 0; }
+  .transfer-val { font-weight: 500; color: var(--ink); text-align: right; word-break: break-all; }
+  .btn-copy {
+    background: none; border: none;
+    cursor: pointer; color: var(--accent-light);
+    font-size: 14px; padding: 0; flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .btn-copy:hover { color: var(--accent); }
+  .form-field { margin-bottom: 1rem; }
+  .form-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 6px;
+  }
+  .form-field input, .form-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0.5px solid var(--sand);
+    background: #fff;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--accent-light); }
+  .form-field textarea { resize: vertical; min-height: 72px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 1.5rem; }
+  .btn-confirmar {
+    flex: 1;
+    padding: 12px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-confirmar:hover { background: #7A5A3A; }
+  .btn-cancelar {
+    padding: 12px 20px;
+    background: transparent;
+    color: var(--stone);
+    border: 0.5px solid var(--sand);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .btn-cancelar:hover { border-color: var(--stone); }
+  .confirmed-view { text-align: center; padding: 1rem 0; }
+  .confirmed-icon { font-size: 48px; margin-bottom: 1rem; }
+  .confirmed-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .confirmed-msg { font-size: 14px; color: var(--stone); line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-top: 0.5px solid var(--warm);
+    font-size: 12px;
+    color: var(--stone);
+    letter-spacing: 0.05em;
+  }
+  footer strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* ── ADMIN PANEL ── */
+  #admin-toggle {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 90;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  #admin-toggle:hover { opacity: 1; }
+  #admin-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 2rem;
+  }
+  #admin-panel.open { display: block; }
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--sand);
+  }
+  .admin-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .btn-close-admin {
+    padding: 8px 20px;
+    background: transparent;
+    border: 0.5px solid var(--sand);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--stone);
+  }
+  .admin-section { margin-bottom: 2rem; }
+  .admin-section-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 1rem;
+  }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .admin-grid input, .admin-grid select, .admin-grid textarea {
+    padding: 9px 12px;
+    border: 0.5px solid var(--sand);
+    background: #fff;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    width: 100%;
+  }
+  .admin-grid input:focus, .admin-grid select:focus { border-color: var(--accent-light); }
+  .admin-full { grid-column: 1 / -1; }
+  .admin-full input, .admin-full textarea { width: 100%; }
+  .btn-admin-add {
+    margin-top: 10px;
+    padding: 10px 24px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn-admin-save {
+    margin-top: 10px;
+    padding: 9px 20px;
+    background: transparent;
+    border: 0.5px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .astat {
+    background: var(--warm);
+    border-radius: 4px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .astat-n { font-size: 28px; font-weight: 500; color: var(--ink); }
+  .astat-l { font-size: 11px; color: var(--stone); letter-spacing: 0.05em; margin-top: 2px; }
+  .admin-item-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 0.5px solid var(--warm);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .air-emoji { font-size: 20px; flex-shrink: 0; }
+  .air-info { flex: 1; min-width: 150px; }
+  .air-name { font-size: 14px; font-weight: 400; color: var(--ink); }
+  .air-meta { font-size: 11px; color: var(--stone); }
+  .air-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-air {
+    padding: 4px 12px;
+    border: 0.5px solid var(--sand);
+    background: transparent;
+    border-radius: 2px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--stone);
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .btn-air:hover { border-color: var(--accent-light); color: var(--accent); }
+  .btn-air-del { color: var(--red); border-color: var(--red-light); }
+  .status-pill {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+  }
+  .sp-pending { background: #FDF4E7; color: #7A5A1A; }
+  .sp-reserved { background: var(--green-light); color: var(--green); }
+  .sp-received { background: #EEF3FB; color: #2A4A7A; }
+
+  @media (max-width: 600px) {
+    .admin-stats { grid-template-columns: repeat(2,1fr); }
+    .admin-grid { grid-template-columns: 1fr; }
+    .gift-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .gift-img { height: 110px; font-size: 36px; }
+    .gift-name { font-size: 17px; }
+  }
+  @media (max-width: 400px) {
+    .gift-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-ornament" aria-hidden="true">y</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lista de regalos</p>
+    <h1 class="hero-names"><em>Delfi</em> <span class="hero-amp">y</span> <em>Mate</em></h1>
+    <p class="hero-date" id="hero-date">22 · VIII · 2026</p>
+    <p class="hero-msg" id="hero-msg">
+      ¡Nos casamos! Si querés hacernos un regalo, acá encontrás nuestra lista.<br>
+      Cada detalle será recibido con mucho cariño y gratitud.
+    </p>
+    <a href="#lista" class="hero-scroll" aria-label="Ver lista de regalos">
+      <div class="hero-scroll-line"></div>
+      <span>Ver lista</span>
+    </a>
+  </div>
+</section>
+
+<!-- LISTA -->
+<section class="lista-section" id="lista">
+  <div class="lista-header">
+    <h2>Nuestra lista</h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <p>Filtrá por categoría o explorá todo</p>
+  </div>
+  <div class="filtros" id="filtros">
+    <button class="filtro-btn active" onclick="setFilter('',this)">Todos</button>
+    <button class="filtro-btn" onclick="setFilter('disponible',this)">Disponibles</button>
+  </div>
+  <div class="gift-grid" id="gift-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Delfi y Mate</strong><br>
+  <span style="margin-top:6px;display:block">22 de agosto de 2026</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ADMIN TOGGLE -->
+<button id="admin-toggle" onclick="toggleAdmin()" title="Panel admin" aria-label="Abrir panel admin">⚙</button>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel" role="dialog" aria-label="Panel de administración">
+  <div class="admin-header">
+    <h1>Panel admin</h1>
+    <button class="btn-close-admin" onclick="toggleAdmin()">Cerrar</button>
+  </div>
+
+  <div class="admin-stats">
+    <div class="astat"><div class="astat-n" id="as-total">0</div><div class="astat-l">Total</div></div>
+    <div class="astat"><div class="astat-n" id="as-pend">0</div><div class="astat-l">Pendientes</div></div>
+    <div class="astat"><div class="astat-n" id="as-res">0</div><div class="astat-l">Reservados</div></div>
+    <div class="astat"><div class="astat-n" id="as-recv">0</div><div class="astat-l">Recibidos</div></div>
+  </div>
+
+  <div class="admin-section">
+    <div class="admin-section-title">Datos de transferencia</div>
+    <div class="admin-grid">
+      <input type="text" id="cfg-alias" placeholder="Alias (ej: delfi.mate)" />
+      <input type="text" id="cfg-cbu" placeholder="CBU" />
+      <input type="text" id="cfg-titular" placeholder="Nombre del titular" />
+      <input type="text" id="cfg-banco" placeholder="Banco" />
+      <div class="admin-full">
+        <input type="text" id="cfg-msg" placeholder="Mensaje para invitados (opcional)" />
+      </div>
+    </div>
+    <button class="btn-admin-save" onclick="saveConfig()">Guardar datos</button>
+  </div>
+
+  <div class="admin-section">
+    <div class="admin-section-title">Agregar regalo</div>
+    <div class="admin-grid">
+      <input type="text" id="an" placeholder="Nombre del regalo *" />
+      <input type="text" id="ap" placeholder="Precio (ej: $150.000)" />
+      <select id="ac">
+        <option value="viaje">✈️ Viaje</option>
+        <option value="experiencia">🌟 Experiencia</option>
+        <option value="gastronomia">🍷 Gastronomía</option>
+        <option value="alojamiento">🏨 Alojamiento</option>
+        <option value="cultura">🎭 Cultura</option>
+        <option value="otros">🎁 Otros</option>
+      </select>
+      <input type="text" id="al" placeholder="Link (opcional)" />
+      <div class="admin-full">
+        <textarea id="adesc" placeholder="Descripción breve" rows="2"></textarea>
+      </div>
+    </div>
+    <button class="btn-admin-add" onclick="addItem()">+ Agregar regalo</button>
+  </div>
+
+  <div class="admin-section">
+    <div class="admin-section-title">Gestión de regalos</div>
+    <div id="admin-list"></div>
+  </div>
+</div>
+
+<script>
+const SK_ITEMS = 'delfiymate-items-v1';
+const SK_CFG   = 'delfiymate-cfg-v1';
+
+let items = [];
+let cfg   = { alias:'', cbu:'', titular:'', banco:'', msg:'' };
+let activeFilter = '';
+
+const catEmoji = { viaje:'✈️', experiencia:'🌟', gastronomia:'🍷', alojamiento:'🏨', cultura:'🎭', otros:'🎁' };
+const catLabel  = { viaje:'Viaje', experiencia:'Experiencia', gastronomia:'Gastronomía', alojamiento:'Alojamiento', cultura:'Cultura', otros:'Otros' };
+
+function load() {
+  try { const r = localStorage.getItem(SK_ITEMS); if (r) items = JSON.parse(r); } catch(e) {}
+  try { const r = localStorage.getItem(SK_CFG);   if (r) cfg   = { ...cfg, ...JSON.parse(r) }; } catch(e) {}
+  applyCfg();
+  renderGuest();
+  renderAdmin();
+}
+
+function save() {
+  try { localStorage.setItem(SK_ITEMS, JSON.stringify(items)); } catch(e) {}
+}
+
+function saveCfg() {
+  try { localStorage.setItem(SK_CFG, JSON.stringify(cfg)); } catch(e) {}
+}
+
+function applyCfg() {
+  const inputs = ['alias','cbu','titular','banco','msg'];
+  inputs.forEach(k => { const el = document.getElementById('cfg-'+k); if(el) el.value = cfg[k]||''; });
+  if (cfg.msg) document.getElementById('hero-msg').innerHTML = cfg.msg;
+}
+
+function saveConfig() {
+  ['alias','cbu','titular','banco','msg'].forEach(k => {
+    const el = document.getElementById('cfg-'+k);
+    if(el) cfg[k] = el.value.trim();
+  });
+  if (cfg.msg) document.getElementById('hero-msg').innerHTML = cfg.msg;
+  saveCfg();
+  const btn = event.currentTarget;
+  btn.textContent = '✓ Guardado';
+  setTimeout(() => btn.textContent = 'Guardar datos', 1800);
+}
+
+function addItem() {
+  const name = document.getElementById('an').value.trim();
+  if (!name) { document.getElementById('an').focus(); return; }
+  items.unshift({
+    id: Date.now(),
+    name,
+    price:  document.getElementById('ap').value.trim(),
+    cat:    document.getElementById('ac').value,
+    link:   document.getElementById('al').value.trim(),
+    desc:   document.getElementById('adesc').value.trim(),
+    status: 'pending',
+    reservedBy: '', reservedEmail: '', dedicatoria: ''
+  });
+  save();
+  ['an','ap','al','adesc'].forEach(id => document.getElementById(id).value = '');
+  renderGuest();
+  renderAdmin();
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGuest();
+}
+
+function renderGuest() {
+  const list = items.filter(i => {
+    if (activeFilter === 'disponible' && i.status !== 'pending') return false;
+    return true;
+  });
+  const grid = document.getElementById('gift-grid');
+  if (!list.length) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--stone);padding:3rem;font-size:14px">Próximamente agregaremos los regalos ✨</p>';
+    return;
+  }
+  grid.innerHTML = list.map(it => {
+    const libre = it.status === 'pending';
+    return `<div class="gift-card${!libre?' tomado':''}">
+      <div class="gift-img">
+        <span>${catEmoji[it.cat]||'🎁'}</span>
+        <span class="gift-badge ${libre?'badge-libre':'badge-reservado'}">${libre?'Disponible':'Reservado'}</span>
+      </div>
+      <div class="gift-body">
+        <span class="gift-cat">${catLabel[it.cat]||'Regalo'}</span>
+        <div class="gift-name">${it.name}</div>
+        ${it.desc?`<p class="gift-desc">${it.desc}</p>`:''}
+        ${it.price?`<div class="gift-price">${it.price}</div>`:''}
+      </div>
+      <button class="btn-regalar" ${!libre?'disabled':''} onclick="openModal(${it.id})">${libre?'Regalar':'Ya reservado'}</button>
+    </div>`;
+  }).join('');
+}
+
+function renderAdmin() {
+  document.getElementById('as-total').textContent = items.length;
+  document.getElementById('as-pend').textContent  = items.filter(i=>i.status==='pending').length;
+  document.getElementById('as-res').textContent   = items.filter(i=>i.status==='reserved').length;
+  document.getElementById('as-recv').textContent  = items.filter(i=>i.status==='received').length;
+
+  const sLabel = { pending:'Pendiente', reserved:'Reservado', received:'Recibido' };
+  const sPill  = { pending:'sp-pending', reserved:'sp-reserved', received:'sp-received' };
+  const sNext  = { pending:'→ Reservado', reserved:'→ Recibido', received:'↺ Restablecer' };
+  const el = document.getElementById('admin-list');
+  if (!items.length) {
+    el.innerHTML = '<p style="text-align:center;color:var(--stone);padding:2rem;font-size:13px">Todavía no agregaste regalos</p>';
+    return;
+  }
+  el.innerHTML = items.map(it => `
+    <div class="admin-item-row">
+      <span class="air-emoji">${catEmoji[it.cat]||'🎁'}</span>
+      <div class="air-info">
+        <div class="air-name">${it.name} ${it.price?'· '+it.price:''}</div>
+        <div class="air-meta">
+          <span class="status-pill ${sPill[it.status]}">${sLabel[it.status]}</span>
+          ${it.reservedBy ? ' · <em>'+it.reservedBy+'</em>' : ''}
+          ${it.dedicatoria ? ' · "'+it.dedicatoria.slice(0,40)+'"' : ''}
+        </div>
+      </div>
+      <div class="air-actions">
+        ${it.link?`<button class="btn-air" onclick="openLink('${it.link}')">Ver link</button>`:''}
+        <button class="btn-air" onclick="cycleStatus(${it.id})">${sNext[it.status]}</button>
+        <button class="btn-air btn-air-del" onclick="deleteItem(${it.id})">Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id) {
+  const it = items.find(i => i.id === id);
+  if (!it) return;
+  const hasCfg = cfg.alias || cfg.cbu;
+  document.getElementById('modal-body').innerHTML = `
+    <p class="modal-eyebrow">Estás regalando</p>
+    <h2 class="modal-title" id="modal-title">${it.name}</h2>
+    <p class="modal-price">${it.price ? 'Valor sugerido: ' + it.price : ''}</p>
+    ${hasCfg ? `
+    <div class="transfer-box">
+      <p class="transfer-title">Datos para la transferencia</p>
+      ${cfg.alias   ? `<div class="transfer-row"><span class="transfer-label">Alias</span><span class="transfer-val">${cfg.alias}</span><button class="btn-copy" onclick="copyText('${cfg.alias}',this)" title="Copiar">⧉</button></div>` : ''}
+      ${cfg.cbu     ? `<div class="transfer-row"><span class="transfer-label">CBU</span><span class="transfer-val">${cfg.cbu}</span><button class="btn-copy" onclick="copyText('${cfg.cbu}',this)" title="Copiar">⧉</button></div>` : ''}
+      ${cfg.titular ? `<div class="transfer-row"><span class="transfer-label">Titular</span><span class="transfer-val">${cfg.titular}</span></div>` : ''}
+      ${cfg.banco   ? `<div class="transfer-row"><span class="transfer-label">Banco</span><span class="transfer-val">${cfg.banco}</span></div>` : ''}
+    </div>` : `<p style="font-size:13px;color:var(--stone);background:var(--warm);padding:12px;border-radius:4px;margin-bottom:1.5rem">Configurá los datos de transferencia en el panel admin (⚙).</p>`}
+    <div class="form-field"><label>Tu nombre y apellido *</label><input type="text" id="m-name" placeholder="Sofía González" /></div>
+    <div class="form-field"><label>Tu email</label><input type="text" id="m-email" placeholder="sofi@mail.com" /></div>
+    <div class="form-field"><label>Dedicatoria (opcional)</label><textarea id="m-dedic" placeholder="¡Felices para siempre!"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-cancelar" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirmar" onclick="confirmGift(${it.id})">Confirmar reserva</button>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function confirmGift(id) {
+  const name = (document.getElementById('m-name')||{}).value?.trim();
+  if (!name) { document.getElementById('m-name')?.focus(); return; }
+  const it = items.find(i => i.id === id);
+  if (!it) return;
+  it.status = 'reserved';
+  it.reservedBy    = name;
+  it.reservedEmail = (document.getElementById('m-email')||{}).value?.trim()||'';
+  it.dedicatoria   = (document.getElementById('m-dedic')||{}).value?.trim()||'';
+  save(); renderAdmin(); renderGuest();
+  const firstName = name.split(' ')[0];
+  document.getElementById('modal-body').innerHTML = `
+    <div class="confirmed-view">
+      <div class="confirmed-icon">🎉</div>
+      <h2 class="confirmed-title">¡Gracias, ${firstName}!</h2>
+      <p class="confirmed-msg">
+        Reservaste <strong>${it.name}</strong>.<br><br>
+        Realizá la transferencia con los datos de arriba y<br>
+        Delfi y Mate lo van a recibir con mucho cariño.
+      </p>
+      <button class="btn-confirmar" style="margin-top:1.5rem;max-width:200px" onclick="closeModal()">Cerrar</button>
+    </div>
+  `;
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function toggleAdmin() {
+  document.getElementById('admin-panel').classList.toggle('open');
+}
+
+function cycleStatus(id) {
+  const it = items.find(i => i.id === id);
+  if (!it) return;
+  const c = { pending:'reserved', reserved:'received', received:'pending' };
+  it.status = c[it.status];
+  if (it.status === 'pending') { it.reservedBy=''; it.reservedEmail=''; it.dedicatoria=''; }
+  save(); renderAdmin(); renderGuest();
+}
+
+function deleteItem(id) {
+  if (!confirm('¿Eliminar este regalo?')) return;
+  items = items.filter(i => i.id !== id);
+  save(); renderAdmin(); renderGuest();
+}
+
+function copyText(t, btn) {
+  navigator.clipboard.writeText(t).catch(()=>{});
+  const orig = btn.textContent;
+  btn.textContent = '✓';
+  setTimeout(() => btn.textContent = orig, 1400);
+}
+
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+load();
+</script>
+</body>
+</html>
